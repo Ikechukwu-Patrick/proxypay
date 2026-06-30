@@ -52,7 +52,6 @@ FROM roles r, permissions p
 WHERE r.name = 'user' AND p.name IN ('read:own', 'write:own', 'delete:own')
 ON CONFLICT (role_id, permission_id) DO NOTHING;
 
--- Viewer role gets read:all permission (can read public data)
 INSERT INTO role_permissions (role_id, permission_id)
 SELECT r.id, p.id
 FROM roles r, permissions p
